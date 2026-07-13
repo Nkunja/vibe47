@@ -1,29 +1,50 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
 import HeroCarousel from "@/components/HeroCarousel";
 import ShortsRail from "@/components/ShortsRail";
 import { Rail, SectionHeader, ShowCard, PodcastCard } from "@/components/Row";
-import { heroSlides, podcasts, shorts, shows } from "@/lib/data";
+import { HeroSkeleton, RailSkeleton } from "@/components/Skeleton";
+import { useLibraryStore } from "@/stores/library-store";
+
+function SectionError({ message, onRetry }: { message?: string; onRetry: () => void }) {
+  return (
+    <div className="flex items-center gap-4 rounded-2xl bg-panel/60 px-6 py-8 text-sm text-mist">
+      <span>Couldn&apos;t load this section{message ? `: ${message}` : "."}</span>
+      <button
+        onClick={onRetry}
+        className="flex-shrink-0 rounded-full bg-vibe px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-vibedark"
+      >
+        Retry
+      </button>
+    </div>
+  );
+}
 
 export default function Home() {
+  const heroStatus = useLibraryStore((s) => s.heroStatus);
+  const showsStatus = useLibraryStore((s) => s.showsStatus);
+  const podcastsStatus = useLibraryStore((s) => s.podcastsStatus);
+  const creatorContentStatus = useLibraryStore((s) => s.creatorContentStatus);
+  const error = useLibraryStore((s) => s.error);
+  const shows = useLibraryStore((s) => s.shows);
+  const podcasts = useLibraryStore((s) => s.podcasts);
+  const creatorContent = useLibraryStore((s) => s.creatorContent);
+  const heroSlides = useLibraryStore((s) => s.heroSlides);
+  const loadHome = useLibraryStore((s) => s.loadHome);
+
+  useEffect(() => {
+    loadHome();
+  }, [loadHome]);
+
   const originals = shows.filter((s) => s.original);
 
   return (
     <main>
-      {/* 1 — Sliding featured hero */}
-      <HeroCarousel slides={heroSlides} />
-
-      {/* Ticker strip — flat red band */}
-      <div className="border-y border-line bg-vibe">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white sm:px-8">
-          <span>500+ shows &amp; clips</span>
-          <span aria-hidden>▪</span>
-          <span>1.2M+ viewers</span>
-          <span aria-hidden>▪</span>
-          <span>200+ podcasts</span>
-          <span aria-hidden>▪</span>
-          <span>#STORYNIYETU</span>
-        </div>
-      </div>
+      {/* 1 — Sliding featured hero, driven by the Featured Slots endpoint */}
+      {(heroStatus === "loading" || heroStatus === "idle") && <HeroSkeleton />}
+      {heroStatus === "ready" && heroSlides.length > 0 && <HeroCarousel slides={heroSlides} />}
 
       <div className="mx-auto max-w-[1400px] space-y-20 px-4 py-16 sm:px-8">
         {/* 2 — Shows */}
@@ -35,75 +56,46 @@ export default function Home() {
             href="/#shows"
             linkLabel="Explore all"
           />
-          <Rail ariaLabel="Trending shows">
-            {shows.map((s) => (
-              <ShowCard
-                key={s.id}
-                slug={s.slug}
-                title={s.title}
-                poster={s.poster}
-                genre={s.genre}
-                rating={s.rating}
-                original={s.original}
-                episodes={s.seasons.reduce((n, se) => n + se.episodes.length, 0)}
-              />
-            ))}
-          </Rail>
+          {(showsStatus === "loading" || showsStatus === "idle") && <RailSkeleton card="show" />}
+          {showsStatus === "error" && <SectionError message={error} onRetry={loadHome} />}
+          {showsStatus === "ready" && (
+            <Rail ariaLabel="Trending shows">
+              {shows.map((s) => (
+                <ShowCard
+                  key={s.id}
+                  id={s.id}
+                  title={s.title}
+                  poster={s.poster}
+                  genre={s.genre}
+                  rating={s.rating}
+                  original={s.original}
+                  seasonCount={s.seasonCount}
+                />
+              ))}
+            </Rail>
+          )}
         </section>
 
-        {/* 3 — Originals: black/white/red split banner */}
-        <section>
-          <SectionHeader kicker="Only on Vibe47" title="Cape Originals" />
-          <div className="grid gap-4 md:grid-cols-3">
-            {originals.slice(0, 3).map((s, i) => (
-              <Link
-                key={s.id}
-                href={`/show/${s.slug}`}
-                className={`group flex flex-col justify-between p-8 transition-transform hover:-translate-y-1 ${
-                  i === 0
-                    ? "bg-vibe text-white"
-                    : i === 1
-                      ? "bg-white text-ink"
-                      : "border border-line bg-panel text-white"
-                }`}
-              >
-                <div>
-                  <p
-                    className={`text-[11px] font-bold uppercase tracking-[0.25em] ${
-                      i === 1 ? "text-vibe" : "text-white/70"
-                    }`}
-                  >
-                    {s.genre} · {s.rating}
-                  </p>
-                  <h3 className="mt-3 font-display text-3xl uppercase leading-none tracking-wide">
-                    {s.title}
-                  </h3>
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      i === 0 ? "text-white/85" : i === 1 ? "text-ink/70" : "text-mist"
-                    }`}
-                  >
-                    {s.tagline}
-                  </p>
-                </div>
-                <span
-                  className={`mt-8 inline-flex w-fit items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider ${
-                    i === 0
-                      ? "bg-ink text-white"
-                      : i === 1
-                        ? "bg-vibe text-white"
-                        : "bg-white text-ink"
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden>
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  Watch now
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* 3 — Originals */}
+        {showsStatus === "ready" && originals.length > 0 && (
+          <section>
+            <SectionHeader kicker="Only on Vibe47" title="Cape Originals" />
+            <Rail ariaLabel="Cape Originals">
+              {originals.map((s) => (
+                <ShowCard
+                  key={s.id}
+                  id={s.id}
+                  title={s.title}
+                  poster={s.poster}
+                  genre={s.genre}
+                  rating={s.rating}
+                  original={s.original}
+                  seasonCount={s.seasonCount}
+                />
+              ))}
+            </Rail>
+          </section>
+        )}
 
         {/* 4 — Podcasts */}
         <section>
@@ -113,11 +105,17 @@ export default function Home() {
             title="Hot podcasts"
             href="/#podcasts"
           />
-          <Rail ariaLabel="Hot podcasts">
-            {podcasts.map((p) => (
-              <PodcastCard key={p.id} {...p} />
-            ))}
-          </Rail>
+          {(podcastsStatus === "loading" || podcastsStatus === "idle") && (
+            <RailSkeleton card="podcast" count={4} />
+          )}
+          {podcastsStatus === "error" && <SectionError message={error} onRetry={loadHome} />}
+          {podcastsStatus === "ready" && (
+            <Rail ariaLabel="Hot podcasts">
+              {podcasts.map((p) => (
+                <PodcastCard key={p.id} {...p} />
+              ))}
+            </Rail>
+          )}
         </section>
 
         {/* 5 — Creator clips / shorts */}
@@ -129,15 +127,23 @@ export default function Home() {
             href="/shorts"
             linkLabel="Open shorts"
           />
-          <ShortsRail items={shorts} />
-          <div className="mt-6 sm:hidden">
-            <Link
-              href="/shorts"
-              className="block bg-vibe px-6 py-3 text-center text-sm font-bold uppercase tracking-wider text-white"
-            >
-              Open shorts feed
-            </Link>
-          </div>
+          {(creatorContentStatus === "loading" || creatorContentStatus === "idle") && (
+            <RailSkeleton card="short" count={6} />
+          )}
+          {creatorContentStatus === "error" && <SectionError message={error} onRetry={loadHome} />}
+          {creatorContentStatus === "ready" && (
+            <>
+              <ShortsRail items={creatorContent} />
+              <div className="mt-6 sm:hidden">
+                <Link
+                  href="/shorts"
+                  className="block bg-vibe px-6 py-3 text-center text-sm font-bold uppercase tracking-wider text-white"
+                >
+                  Open shorts feed
+                </Link>
+              </div>
+            </>
+          )}
         </section>
 
         {/* 6 — Register band */}
@@ -149,7 +155,7 @@ export default function Home() {
             More stories. More culture. <span className="text-vibe">More us.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-mist">
-            Join 1.2M+ viewers streaming Kenya&apos;s best original shows, podcasts and creator
+            Join the movement streaming Kenya&apos;s best original shows, podcasts and creator
             clips — free to start, made at home.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

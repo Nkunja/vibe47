@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const columns = [
@@ -21,10 +22,16 @@ export default function Footer() {
       <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-display text-3xl tracking-wide">
-              VIBE<span className="text-vibe">47</span>
-            </p>
-            <p className="mt-2 text-sm font-bold uppercase tracking-[0.2em] text-white/70">
+            <div className="relative h-10 w-[144px] overflow-hidden">
+              <Image
+                src="/brand/vibe47-logo-dark-bg.png"
+                alt="Vibe47"
+                fill
+                className="object-cover object-top"
+                sizes="144px"
+              />
+            </div>
+            <p className="mt-3 text-sm font-bold uppercase tracking-[0.2em] text-white/70">
               Stream. Watch. <span className="text-vibe">Feel the vibe.</span>
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist">

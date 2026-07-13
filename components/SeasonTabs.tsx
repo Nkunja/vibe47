@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { Season, Episode } from "@/lib/data";
+import type { Season, Episode } from "@/lib/types";
+import DashVideo from "@/components/DashVideo";
 
 export default function SeasonTabs({ seasons, showTitle }: { seasons: Season[]; showTitle: string }) {
   const [active, setActive] = useState(0);
@@ -54,8 +55,9 @@ export default function SeasonTabs({ seasons, showTitle }: { seasons: Season[]; 
               </svg>
             </button>
           </div>
-          <video
+          <DashVideo
             key={playing.id}
+            mediaId={playing.mediaId}
             src={playing.videoUrl}
             controls
             autoPlay
