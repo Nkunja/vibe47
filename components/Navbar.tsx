@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -33,16 +34,20 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-6 px-4 sm:px-8">
-        {/* Wordmark */}
-        <Link href="/" className="flex items-center gap-2" aria-label="Vibe47 home">
-          <span className="flex h-8 w-8 items-center justify-center bg-vibe">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white" aria-hidden>
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </span>
-          <span className="font-display text-2xl tracking-wide">
-            VIBE<span className="text-vibe">47</span>
-          </span>
+        {/* Wordmark — crop the lockup to icon+name row, hide the baked-in tagline */}
+        <Link
+          href="/"
+          className="relative h-9 w-[130px] flex-shrink-0 overflow-hidden sm:h-10 sm:w-[144px]"
+          aria-label="Vibe47 home"
+        >
+          <Image
+            src="/brand/vibe47-logo-dark-bg.png"
+            alt="Vibe47"
+            fill
+            priority
+            className="object-cover object-top"
+            sizes="144px"
+          />
         </Link>
 
         {/* Desktop nav */}

@@ -13,7 +13,7 @@ html {
 }
 
 body {
-  background: #0a0a0a;
+  background: #040e30;
   color: #ffffff;
 }
 
@@ -42,7 +42,7 @@ body {
 /* Visible keyboard focus */
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #e8232a;
+  outline: 3px solid #ea0a17;
   outline-offset: 2px;
 }
 

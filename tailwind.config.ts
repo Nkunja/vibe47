@@ -5,12 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0A0A0A",
-        panel: "#141414",
-        line: "#262626",
-        vibe: "#E8232A",
-        vibedark: "#B3131A",
-        mist: "#9A9A9A",
+        ink: "#040E30",
+        panel: "#0D1B40",
+        line: "#22335F",
+        vibe: "#EA0A17",
+        vibedark: "#B10711",
+        mist: "#8B93B8",
       },
       fontFamily: {
         display: ["var(--font-display)"],

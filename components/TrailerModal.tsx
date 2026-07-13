@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import DashVideo from "@/components/DashVideo";
 
 export default function TrailerButton({
+  trailerId,
   trailerUrl,
   title,
   variant = "outline",
   label = "Watch trailer",
 }: {
+  trailerId?: string;
   trailerUrl: string;
   title: string;
   variant?: "outline" | "solid";
@@ -67,8 +70,9 @@ export default function TrailerButton({
                 </svg>
               </button>
             </div>
-            <video
+            <DashVideo
               ref={videoRef}
+              mediaId={trailerId}
               src={trailerUrl}
               controls
               autoPlay

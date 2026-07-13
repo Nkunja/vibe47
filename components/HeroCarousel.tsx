@@ -82,8 +82,10 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               {slide.synopsis}
             </p>
             <div className="mt-4 flex items-center gap-3 text-xs font-semibold text-white/60">
-              <span className="border border-line px-1.5 py-0.5">{slide.rating}</span>
-              <span>{slide.genre}</span>
+              {slide.rating && (
+                <span className="border border-line px-1.5 py-0.5">{slide.rating}</span>
+              )}
+              {slide.genre && <span>{slide.genre}</span>}
               <span aria-hidden>•</span>
               <span>{slide.year}</span>
             </div>

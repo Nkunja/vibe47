@@ -77,25 +77,28 @@ export function Rail({ children, ariaLabel }: { children: React.ReactNode; ariaL
 }
 
 export function ShowCard({
-  slug,
+  id,
   title,
   poster,
   genre,
   rating,
   original,
-  episodes,
+  seasonCount,
 }: {
-  slug: string;
+  id: string;
   title: string;
   poster: string;
   genre: string;
   rating: string;
   original: boolean;
-  episodes: number;
+  seasonCount: number;
 }) {
+  const meta = [genre, rating, `${seasonCount} season${seasonCount === 1 ? "" : "s"}`].filter(
+    Boolean,
+  );
   return (
     <Link
-      href={`/show/${slug}`}
+      href={`/show/${id}`}
       role="listitem"
       className="group relative w-[46vw] flex-shrink-0 border border-line bg-panel transition-colors hover:border-vibe sm:w-[220px]"
     >
@@ -122,9 +125,7 @@ export function ShowCard({
       </div>
       <div className="p-3">
         <h3 className="truncate text-sm font-bold">{title}</h3>
-        <p className="mt-1 text-xs text-mist">
-          {genre} · {rating} · {episodes} ep{episodes === 1 ? "" : "s"}
-        </p>
+        <p className="mt-1 text-xs text-mist">{meta.join(" · ")}</p>
       </div>
     </Link>
   );
@@ -157,8 +158,10 @@ export function PodcastCard({
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-widest text-vibe">{category}</p>
           <h3 className="mt-1 truncate font-bold">{title}</h3>
-          <p className="truncate text-xs text-mist">with {host}</p>
-          <p className="mt-2 text-xs text-white/60">{episodesCount} episodes</p>
+          {host && <p className="truncate text-xs text-mist">with {host}</p>}
+          <p className="mt-2 text-xs text-white/60">
+            {episodesCount} episode{episodesCount === 1 ? "" : "s"}
+          </p>
         </div>
       </div>
       <div className="flex items-center gap-3 border-t border-line px-4 py-3">
@@ -170,7 +173,7 @@ export function PodcastCard({
             <path d="M8 5v14l11-7z" />
           </svg>
         </button>
-        <p className="truncate text-xs text-white/70">{latestEpisode}</p>
+        {latestEpisode && <p className="truncate text-xs text-white/70">{latestEpisode}</p>}
       </div>
     </article>
   );

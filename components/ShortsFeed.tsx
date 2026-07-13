@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Short } from "@/lib/data";
+import type { Short } from "@/lib/types";
+import DashVideo from "@/components/DashVideo";
 
 export default function ShortsFeed({ items, start = 0 }: { items: Short[]; start?: number }) {
   const feedRef = useRef<HTMLDivElement>(null);
@@ -72,10 +73,11 @@ export default function ShortsFeed({ items, start = 0 }: { items: Short[]; start
           >
             {/* Phone-shaped stage on desktop, full-bleed on mobile */}
             <div className="relative h-full w-full overflow-hidden bg-black sm:h-[92%] sm:w-auto sm:aspect-[9/16] sm:border-2 sm:border-line">
-              <video
+              <DashVideo
                 ref={(el) => {
                   videoRefs.current[i] = el;
                 }}
+                mediaId={s.mediaId}
                 src={s.videoUrl}
                 poster={s.cover}
                 loop
@@ -93,9 +95,11 @@ export default function ShortsFeed({ items, start = 0 }: { items: Short[]; start
                     <span className="flex h-7 w-7 items-center justify-center bg-vibe text-xs font-black">
                       {s.creator[0]}
                     </span>
-                    <span className="truncate">{s.handle}</span>
+                    <span className="truncate">{s.creator}</span>
                   </p>
-                  <p className="mt-2 line-clamp-2 text-sm text-white/85">{s.caption}</p>
+                  {s.caption && (
+                    <p className="mt-2 line-clamp-2 text-sm text-white/85">{s.caption}</p>
+                  )}
                   <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-vibe">
                     {s.title} · {s.views} views
                   </p>
