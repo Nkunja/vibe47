@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#0A0A0A"/>
+<rect x="0" y="0" width="1280" height="15" fill="#E8232A"/>
+<rect x="0" y="705" width="1280" height="15" fill="#E8232A"/>
+<circle cx="640" cy="302.4" r="150.1" fill="#141414"/>
+<polygon points="561,223.39999999999998 561,381.4 719,302.4" fill="#E8232A" transform="translate(12.64,0)"/>
+<text x="640" y="475.20000000000005" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="79" fill="#FFFFFF">CONNECT INN</text>
+<text x="640" y="571.3500000000001" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="33" fill="#E8232A">CAPE ORIGINAL</text>
+</svg>

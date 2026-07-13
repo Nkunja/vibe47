@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<rect width="600" height="900" fill="#FFFFFF"/>
+<rect x="0" y="0" width="600" height="17" fill="#E8232A"/>
+<rect x="0" y="883" width="600" height="17" fill="#E8232A"/>
+<circle cx="300" cy="378" r="125.39999999999999" fill="#141414"/>
+<polygon points="234,312 234,444 366,378" fill="#E8232A" transform="translate(10.56,0)"/>
+<text x="300" y="594" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="66" fill="#0A0A0A">MTAA</text><text x="300" y="663.3" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="66" fill="#0A0A0A">CHRONICLES</text>
+<text x="300" y="743.8000000000001" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="28" fill="#E8232A">COMEDY</text>
+</svg>

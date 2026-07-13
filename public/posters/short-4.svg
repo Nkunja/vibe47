@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<rect width="720" height="1280" fill="#0A0A0A"/>
+<rect x="0" y="0" width="720" height="21" fill="#E8232A"/>
+<rect x="0" y="1259" width="720" height="21" fill="#E8232A"/>
+<circle cx="360" cy="537.6" r="150.1" fill="#141414"/>
+<polygon points="281,458.6 281,616.6 439,537.6" fill="#E8232A" transform="translate(12.64,0)"/>
+<text x="360" y="844.8000000000001" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="79" fill="#FFFFFF">GIKOMBA</text><text x="360" y="927.7500000000001" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="79" fill="#FFFFFF">FINDS</text>
+<text x="360" y="1023.9000000000001" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="4" font-size="33" fill="#E8232A">CLIP</text>
+</svg>
