@@ -2,7 +2,7 @@
 
 A Netflix × YouTube–style redesign of vibe47.co.ke built with **Next.js 15 (App Router) + TypeScript + Tailwind CSS**.
 
-Design system: **navy `#040E30` · white `#FFFFFF` · red `#EA0A17`** — the official Vibe47 brand palette, completely flat, **zero gradients**. Hard-edged panels, thick red bars, and the Anton display face give it a bold broadcast-poster look.
+Design system: **navy `#040E30` · white `#FFFFFF` · red `#EA0A17`** — the official Vibe47 brand palette. Rounded cards and the Fredoka/Manrope pairing match vibe47.co.ke's own look, with thick red accent bars carried over from the original broadcast-poster concept.
 
 ## Run it
 
@@ -43,7 +43,7 @@ public/posters/ flat placeholder artwork (SVG)
 - `line` #22335F — borders
 - `vibe` #EA0A17 / `vibedark` #B10711 — brand red
 - `mist` #8B93B8 — muted text (navy-tinted grey)
-- Fonts: **Anton** (display) + **Archivo** (body), loaded from Google Fonts
+- Fonts: **Fredoka** (display) + **Manrope** (body), matching vibe47.co.ke, loaded from Google Fonts
 - Logos/icons live in `public/brand/` — `vibe47-logo-dark-bg.png` (white+red lockup, for navy backgrounds like the navbar/footer) and `vibe47-logo-light-bg.png` / `vibe47-logo-variant.png` (navy+red lockup, for light backgrounds). `v47-icon.png` is the transparent icon mark alone; `app/icon.png` (the navy app-icon square) is the site favicon.
 
 Accessibility: keyboard-visible focus rings, `prefers-reduced-motion` respected, ARIA roles on carousel/tabs/feeds.

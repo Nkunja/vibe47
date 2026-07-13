@@ -6,6 +6,7 @@ import Link from "next/link";
 import SeasonTabs from "@/components/SeasonTabs";
 import TrailerButton from "@/components/TrailerModal";
 import { Rail, SectionHeader, ShowCard } from "@/components/Row";
+import { RailSkeleton, ShowDetailSkeleton } from "@/components/Skeleton";
 import { useLibraryStore } from "@/stores/library-store";
 
 export default function ShowPage({ params }: { params: Promise<{ id: string }> }) {
@@ -13,21 +14,17 @@ export default function ShowPage({ params }: { params: Promise<{ id: string }> }
 
   const detail = useLibraryStore((s) => s.showDetails[id]);
   const allShows = useLibraryStore((s) => s.shows);
-  const libraryStatus = useLibraryStore((s) => s.status);
+  const showsStatus = useLibraryStore((s) => s.showsStatus);
   const loadShowDetail = useLibraryStore((s) => s.loadShowDetail);
   const loadHome = useLibraryStore((s) => s.loadHome);
 
   useEffect(() => {
     loadShowDetail(id);
-    if (libraryStatus === "idle") loadHome();
-  }, [id, loadShowDetail, libraryStatus, loadHome]);
+    if (showsStatus === "idle") loadHome();
+  }, [id, loadShowDetail, showsStatus, loadHome]);
 
   if (!detail || detail.status === "loading" || detail.status === "idle") {
-    return (
-      <main className="flex min-h-[70vh] items-center justify-center">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-mist">Loading show…</p>
-      </main>
-    );
+    return <ShowDetailSkeleton />;
   }
 
   if (detail.status === "error" || !detail.show) {
@@ -127,7 +124,13 @@ export default function ShowPage({ params }: { params: Promise<{ id: string }> }
         )}
 
         {/* More like this */}
-        {related.length > 0 && (
+        {(showsStatus === "loading" || showsStatus === "idle") && (
+          <section>
+            <SectionHeader kicker="Keep watching" title="More like this" />
+            <RailSkeleton card="show" count={3} />
+          </section>
+        )}
+        {showsStatus === "ready" && related.length > 0 && (
           <section>
             <SectionHeader kicker="Keep watching" title="More like this" href="/#shows" />
             <Rail ariaLabel="More shows like this">

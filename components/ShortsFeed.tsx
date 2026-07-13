@@ -72,7 +72,7 @@ export default function ShortsFeed({ items, start = 0 }: { items: Short[]; start
             aria-label={`${s.title} by ${s.creator}`}
           >
             {/* Phone-shaped stage on desktop, full-bleed on mobile */}
-            <div className="relative h-full w-full overflow-hidden bg-black sm:h-[92%] sm:w-auto sm:aspect-[9/16] sm:border-2 sm:border-line">
+            <div className="relative h-full w-full overflow-hidden bg-black sm:h-[92%] sm:w-auto sm:aspect-[9/16] sm:rounded-2xl sm:border-2 sm:border-line">
               <DashVideo
                 ref={(el) => {
                   videoRefs.current[i] = el;

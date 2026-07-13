@@ -19,7 +19,12 @@ type ShowDetailState = {
 };
 
 type LibraryState = {
-  status: Status;
+  // Each home-page resource tracks its own status so a section can render the moment its own
+  // data lands instead of the whole page waiting on the slowest fetch.
+  heroStatus: Status;
+  showsStatus: Status;
+  podcastsStatus: Status;
+  creatorContentStatus: Status;
   error?: string;
   shows: Show[];
   podcasts: Podcast[];
@@ -42,7 +47,10 @@ async function getJson(url: string) {
 }
 
 export const useLibraryStore = create<LibraryState>((set, get) => ({
-  status: "idle",
+  heroStatus: "idle",
+  showsStatus: "idle",
+  podcastsStatus: "idle",
+  creatorContentStatus: "idle",
   error: undefined,
   shows: [],
   podcasts: [],
@@ -51,16 +59,29 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
   showDetails: {},
 
   loadHome: async () => {
-    if (get().status === "ready") return;
+    const allReady =
+      get().showsStatus === "ready" &&
+      get().podcastsStatus === "ready" &&
+      get().creatorContentStatus === "ready" &&
+      get().heroStatus === "ready";
+    if (allReady) return;
     if (homeInFlight) return homeInFlight;
 
-    set({ status: "loading", error: undefined });
-    homeInFlight = (async () => {
+    set({
+      heroStatus: "loading",
+      showsStatus: "loading",
+      podcastsStatus: "loading",
+      creatorContentStatus: "loading",
+      error: undefined,
+    });
+
+    // Shows + featured-slots resolve together (hero slides join against the shows list for
+    // their cover-image fallback); podcasts and creator-content are independent and reveal
+    // their own rail the moment they land, without waiting on each other.
+    const showsAndHero = (async () => {
       try {
-        const [showsRes, podcastsRes, ccRes, slotsRes] = await Promise.all([
+        const [showsRes, slotsRes] = await Promise.all([
           getJson("/api/shows?status=PUBLISHED&page_size=24"),
-          getJson("/api/podcasts?status=PUBLISHED&page_size=24"),
-          getJson("/api/creator-content?status=PUBLISHED&page_size=24"),
           getJson("/api/content/featured-slots?surface=HOME&is_active=true&page_size=20"),
         ]);
 
@@ -74,19 +95,52 @@ export const useLibraryStore = create<LibraryState>((set, get) => ({
           .filter((s: HeroSlide | null): s is HeroSlide => s !== null);
 
         set({
-          status: "ready",
           shows: apiShows.map(mapShow),
-          podcasts: (podcastsRes.podcasts ?? []).map(mapPodcast),
-          creatorContent: (ccRes.content ?? []).map(mapCreatorContent),
+          showsStatus: "ready",
           heroSlides,
+          heroStatus: "ready",
         });
       } catch (err) {
-        set({ status: "error", error: err instanceof Error ? err.message : "Failed to load" });
-      } finally {
-        homeInFlight = null;
+        set({
+          showsStatus: "error",
+          heroStatus: "error",
+          error: err instanceof Error ? err.message : "Failed to load",
+        });
       }
     })();
-    return homeInFlight;
+
+    const podcastsPromise = (async () => {
+      try {
+        const podcastsRes = await getJson("/api/podcasts?status=PUBLISHED&page_size=24");
+        set({ podcasts: (podcastsRes.podcasts ?? []).map(mapPodcast), podcastsStatus: "ready" });
+      } catch (err) {
+        set({ podcastsStatus: "error", error: err instanceof Error ? err.message : "Failed to load" });
+      }
+    })();
+
+    const creatorContentPromise = (async () => {
+      try {
+        const ccRes = await getJson("/api/creator-content?status=PUBLISHED&page_size=24");
+        set({
+          creatorContent: (ccRes.content ?? []).map(mapCreatorContent),
+          creatorContentStatus: "ready",
+        });
+      } catch (err) {
+        set({
+          creatorContentStatus: "error",
+          error: err instanceof Error ? err.message : "Failed to load",
+        });
+      }
+    })();
+
+    homeInFlight = Promise.all([showsAndHero, podcastsPromise, creatorContentPromise]).then(
+      () => undefined,
+    );
+    try {
+      await homeInFlight;
+    } finally {
+      homeInFlight = null;
+    }
   },
 
   loadShowDetail: async (id: string) => {

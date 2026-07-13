@@ -3,11 +3,12 @@
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import ShortsFeed from "@/components/ShortsFeed";
+import { ShortsFeedSkeleton } from "@/components/Skeleton";
 import { useLibraryStore } from "@/stores/library-store";
 
 function ShortsPageInner() {
   const searchParams = useSearchParams();
-  const status = useLibraryStore((s) => s.status);
+  const status = useLibraryStore((s) => s.creatorContentStatus);
   const error = useLibraryStore((s) => s.error);
   const creatorContent = useLibraryStore((s) => s.creatorContent);
   const loadHome = useLibraryStore((s) => s.loadHome);
@@ -17,11 +18,7 @@ function ShortsPageInner() {
   }, [loadHome]);
 
   if (status === "loading" || status === "idle") {
-    return (
-      <main className="flex min-h-[100dvh] items-center justify-center bg-ink">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-mist">Loading clips…</p>
-      </main>
-    );
+    return <ShortsFeedSkeleton />;
   }
 
   if (status === "error") {
@@ -55,13 +52,7 @@ function ShortsPageInner() {
 
 export default function ShortsPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex min-h-[100dvh] items-center justify-center bg-ink">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-mist">Loading clips…</p>
-        </main>
-      }
-    >
+    <Suspense fallback={<ShortsFeedSkeleton />}>
       <ShortsPageInner />
     </Suspense>
   );
